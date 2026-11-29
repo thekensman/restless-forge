@@ -314,3 +314,19 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 .ad-rail:has(ins[data-ad-status="unfilled"]) {
   display: none;
 }
+
+/* ── Story link ("The story behind this tool: <post title>") ──
+   Pre-rendered by scripts/sync-static-html.mjs into <div id="rf-tool-story">
+   on a tool's main page when its tools-data.js entry has a `story`. Sits just
+   above the chrome footer and takes the tool's colours from the --rf-* tokens. */
+.tool-story {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 24px 8px;
+  font-family: var(--rf-font-mono);
+  font-size: 13px;
+  color: var(--rf-muted);
+  text-align: center;
+}
+.tool-story a { color: var(--rf-accent); text-decoration: none; }
+.tool-story a:hover { text-decoration: underline; }
