@@ -60,6 +60,13 @@ scaffolds and the state every unlaunched tool must stay in.
       ("a real hourly wage calculator and ..."). It renders into the
       tool lists on `/about` and `/terms` and the FAQ's "What is
       Restless Forge?" answer (visible + JSON-LD) at sync time.
+- [ ] Optional, once the tool has a Substack post: add
+      `story: { title, url }` to the entry (the post's title and its
+      `https://restlessforge.substack.com/p/<slug>` address) and an empty
+      `<div id="rf-tool-story"></div>` just above the footer placeholder on
+      the tool's main page. Sync renders "The story behind this tool:
+      <title>" there, and fails if either half is missing. Fine to add
+      before the post goes live, since the slug is set when the draft is.
 
 ## 2. Indexing
 

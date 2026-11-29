@@ -45,6 +45,7 @@ A `games.json` entry:
 | `image`, `imageAlt` | card image, a path inside the game (Foobar uses its 1200 x 630 share image) |
 | `note` | optional caveat on the card, such as a game that needs a keyboard. Foobar has none since build 26 added touch controls |
 | `memorial` | optional, a folder name in `games/memorials/` |
+| `story` | optional, the game's Substack post (`https://restlessforge.substack.com/p/<slug>`). Sync renders "The story behind this game" into the page's footer between `generated:game-story` markers, and fails if the field and the markers don't match |
 | `files` | the runtime subset that ships. Everything else in the folder stays in the repo |
 | `tests` | node scripts `npm test` runs from the game's folder with `.` as the argument |
 

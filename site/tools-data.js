@@ -13,6 +13,13 @@
    into the tool lists on /about and /terms, the FAQ answer, and its
    JSON-LD copy. sitemap.xml is generated from this file too.
 
+   A tool with a write-up on the Restless Forge Substack can also carry
+   `story: { title, url }`, the post's title and its
+   https://restlessforge.substack.com/p/<slug> address. `npm run sync-static`
+   renders "The story behind this tool: <title>" into the empty
+   <div id="rf-tool-story"></div> on the tool's main page. Adding the field
+   and that placeholder is all a new story link takes.
+
    To launch a tool, follow the canonical checklist in
    docs/launching-a-tool.md (status flip + blurb, noindex removal, ads,
    static-HTML regen — sitemap and page copy regenerate from here). */
@@ -24,15 +31,18 @@
     { id: 'what-is-my-time-worth', label: 'What Is My Time Worth?', category: 'Financial', status: 'live',
       cta: 'Launch Calculator',
       desc: 'Calculate your real hourly wage after commute, taxes, work clothes, and decompression time. Then use the decision engine to know when to DIY and when to hire.',
-      blurb: 'a real hourly wage calculator and DIY-vs-hire decision engine' },
+      blurb: 'a real hourly wage calculator and DIY-vs-hire decision engine',
+      story: { title: 'What is My Time Worth?', url: 'https://restlessforge.substack.com/p/what-is-my-time-worth' } },
     { id: 'holopath', label: 'HoloPath', category: 'Creative', status: 'live',
       cta: 'Launch Generator',
       desc: 'Transform any image, GIF, or video into animated hologram art with scan lines, glow, and glitch effects. Supports pyramid projectors, LED fans, and Pepper’s Ghost displays.',
-      blurb: 'a hologram GIF generator that processes images, GIFs, and videos in the browser' },
+      blurb: 'a hologram GIF generator that processes images, GIFs, and videos in the browser',
+      story: { title: 'Hologram STEM', url: 'https://restlessforge.substack.com/p/hologram-stem' } },
     { id: 'sandpath', label: 'SandPath', category: 'Maker', status: 'live',
       cta: 'Launch Converter',
       desc: 'Convert images and SVG files into sand table patterns (.thr and .gcode) for kinetic sand tables like Oasis, Sisyphus, and ZenXY. Automatic image tracing with live preview.',
-      blurb: 'a converter that turns images and SVGs into sand table patterns (.thr / .gcode)' },
+      blurb: 'a converter that turns images and SVGs into sand table patterns (.thr / .gcode)',
+      story: { title: 'Sand Art and Sunshine', url: 'https://restlessforge.substack.com/p/sand-art-and-sunshine' } },
     { id: 'tattoosafe', label: 'TattooSafe', category: 'Lifestyle', status: 'live',
       cta: 'Launch Preview',
       desc: 'Preview a tattoo design on your body with your camera, check the size against 17 body placements, and estimate pricing by size, style, and artist tier.',

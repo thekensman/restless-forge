@@ -1,5 +1,5 @@
 {
-  "_note": "Single source for the restored games: the /games/ cards, sitemap.xml, llms.txt, the build copy and the test run all read this file (scripts/games.mjs). files is the runtime subset that ships; the rest of the folder stays in the repo. tests run with node from the game's folder, with '.' as the argument. note is a short caveat shown on the card. memorial names a folder in games/memorials/. See docs/games.md.",
+  "_note": "Single source for the restored games: the /games/ cards, sitemap.xml, llms.txt, the build copy and the test run all read this file (scripts/games.mjs). files is the runtime subset that ships; the rest of the folder stays in the repo. tests run with node from the game's folder, with '.' as the argument. note is a short caveat shown on the card. memorial names a folder in games/memorials/. story is the game's Substack post, rendered into the page's footer between generated:game-story markers. See docs/games.md.",
   "games": [
     {
       "slug": "foobar-vs-the-dea",
@@ -10,6 +10,7 @@
       "image": "assets/ui/share.png",
       "imageAlt": "The Foobar vs. the DEA title logo next to three red jets flying over the level 1 desert canal.",
       "memorial": "tom-cruse",
+      "story": "https://restlessforge.substack.com/p/foobar-vs-the-dea",
       "files": ["index.html", "js", "data", "assets"],
       "tests": ["test/harness.mjs", "test/soak.mjs", "test/boot_e2e.mjs"]
     }

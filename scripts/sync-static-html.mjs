@@ -323,6 +323,68 @@ for (const g of games) {
   }
 }
 
+/* ── Story links: a tool or game page points to the Substack post about it ──
+   A live tool with `story: { title, url }` in site/tools-data.js gets
+   "The story behind this tool: <title>" in the empty <div id="rf-tool-story">
+   on its main page, above the chrome footer. A game with `story` in
+   games/games.json gets "The story behind this game" between its
+   generated:game-story markers, in the page's own footer. Both are static so a
+   crawler sees the link without running the chrome script, which is the point:
+   the post and the tool link to each other. A page with a placeholder and no
+   story, or a story and no placeholder, fails here, the same as the memorial. */
+const STORY_URL = /^https:\/\/restlessforge\.substack\.com\/p\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+function checkStoryUrl(url, where) {
+  if (typeof url !== "string" || !STORY_URL.test(url)) {
+    throw new Error(`${where}: story url must be https://restlessforge.substack.com/p/<slug>, got ${JSON.stringify(url)}`);
+  }
+}
+
+for (const t of live) {
+  const file = join(root, "tools", t.id, "frontend", "src", "index.html");
+  const rel = relative(root, file);
+  const where = `tools-data.js: "${t.id}"`;
+  if (!existsSync(file)) {
+    if (t.story) throw new Error(`${where} has a story, but ${rel} does not exist`);
+    continue;
+  }
+  const before = readFileSync(file, "utf8");
+  if (!t.story) {
+    if (before.includes('<div id="rf-tool-story">')) {
+      throw new Error(`${rel}: has an rf-tool-story placeholder, but tools-data.js gives "${t.id}" no story`);
+    }
+    continue;
+  }
+  if (!t.story.title) throw new Error(`${where} story has no title`);
+  checkStoryUrl(t.story.url, where);
+  const content = `<p class="tool-story">The story behind this tool: <a href="${t.story.url}" target="_blank" rel="noopener">${esc(t.story.title)}</a></p>`;
+  const html = inject(before, "rf-tool-story", "tool-story", content, rel);
+  if (html !== before) {
+    writeFileSync(file, html);
+    changed++;
+    console.log(`updated ${rel}`);
+  }
+}
+
+for (const g of games) {
+  const file = join(GAMES_DIR, g.slug, "index.html");
+  const rel = relative(root, file);
+  const before = readFileSync(file, "utf8");
+  if (!g.story) {
+    if (before.includes("<!-- generated:game-story ")) {
+      throw new Error(`${rel}: has generated:game-story markers, but games/games.json names no story for it`);
+    }
+    continue;
+  }
+  checkStoryUrl(g.story, `games/games.json: ${g.slug}`);
+  const content = `  &middot; <a href="${g.story}" target="_blank" rel="noopener">The story behind this game</a>`;
+  const html = inject(before, null, "game-story", content, rel);
+  if (html !== before) {
+    writeFileSync(file, html);
+    changed++;
+    console.log(`updated ${rel}`);
+  }
+}
+
 /* ── essays: slug + front-matter, shared by llms.txt and sitemap ── */
 function collectEssays() {
   const essays = [];
