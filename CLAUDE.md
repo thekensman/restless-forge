@@ -360,6 +360,11 @@ retired-URL table, and how to add to it: `docs/indexing.md`.
 
 ## Code Conventions
 
+When a repository's documentation and its existing code disagree on a
+convention, follow the existing code, and in your final reply list each
+inconsistency you found. Exception: where this file says a convention is new
+or a migration is in progress, follow this file over the existing code.
+
 - TypeScript strict mode. No runtime npm dependencies unless a tool
   genuinely can't work without one — each exception is documented here.
   Current exceptions: `pdf-lib` (pure-JS, MIT) in forgedoc, forgeinvoice,
