@@ -159,8 +159,8 @@ layout still works inside it, since its media query reads the iframe's width.
 It would mean rewriting the page, and it breaks things a quick look won't show:
 
 - The page's CSS opens with a global reset (`*{margin:0;padding:0;box-sizing:border-box}`) and
-  sets `html,body{height:100%;overflow:hidden}` with the body as a centred flex column. That
-  would flatten the site's own layout.
+  sets `html,body{height:100%}` with its own scrolling rules and a `#play` wrapper that fills
+  the first screen. That would flatten the site's own layout.
 - Class names such as `.row`, `.side`, `.plate`, `.lbl`, `.new` and `.at` are generic enough to
   collide with site styles.
 - The input code listens on `window` and cancels the default action of arrow keys and space
