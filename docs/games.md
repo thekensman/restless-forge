@@ -16,7 +16,7 @@ These are Ken's decisions and every page under `/games/` follows them.
 - **Static files only.** A game makes no request outside the site, needs no server code,
   and ships exactly as it sits in its folder.
 - **A game page is never wrapped in the site layout.** Its CSS opens with a global reset
-  and sets `html, body { overflow: hidden }`, its input code cancels arrow keys and space for
+  and sizes the cabinet to fill the first screen, its input code cancels arrow keys and space for
   the whole page, and its boot script expects its own element ids. It keeps its own footer,
   which links back to `/`.
 - **Nothing from an original archive goes online unchecked.** Foobar's original carries an
